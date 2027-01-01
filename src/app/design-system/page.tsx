@@ -195,8 +195,6 @@ export default function DesignSystemPage() {
                     size="lg"
                     title="Stepcraft"
                     placeholder="[ Screenshot ]"
-                    progress={0.62}
-                    progressLabel="Steps / XP"
                   />
                 </MediaFrame>
               </div>

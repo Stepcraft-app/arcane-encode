@@ -4,6 +4,8 @@
  * placeholders the team still has to fill in: render them as-is for now.
  */
 
+const year = new Date().getFullYear();
+
 export const site = {
   name: "Arcane Encode",
   legalName: "Arcane Encode B.V.",
@@ -16,7 +18,7 @@ export const site = {
   kvk: "KVK 42230971",
   country: "The Netherlands",
   countryShort: "NL",
-  year: 2026,
+  year,
 
   status: { label: "Sys online / NL" },
 
@@ -31,9 +33,13 @@ export const site = {
   hero: {
     eyebrow: "[ 000 ] Independent software studio",
     // The accent word is rendered separately so it can take the accent colour.
-    headline: { before: "We build our ", accent: "own", after: " worlds, one commit at a time." },
+    headline: {
+      before: "We build our ",
+      accent: "own",
+      after: " worlds, one commit at a time.",
+    },
     intro:
-      "Arcane Encode is three software engineers and three co-owners. No client work. We design, build and ship our own products, starting with Stepcraft.",
+      "Arcane Encode is an independent game and app development studio founded by three software engineers.",
     primaryCta: { label: "See Stepcraft", href: "#products" },
     secondaryCta: { label: "About the studio", href: "#studio" },
     signal: {
@@ -45,9 +51,17 @@ export const site = {
   },
 
   meta: [
-    { label: "Studio", value: "Independent, self-funded", valueShort: "Independent" },
+    {
+      label: "Studio",
+      value: "Independent, self-funded",
+      valueShort: "Independent",
+    },
     { label: "Team", value: "3 engineers, 3 co-owners" },
-    { label: "In production", value: "Stepcraft, mobile game", valueShort: "Stepcraft" },
+    {
+      label: "In production",
+      value: "Stepcraft, mobile game",
+      valueShort: "Stepcraft",
+    },
     { label: "Base", value: "The Netherlands" },
   ],
 
@@ -75,23 +89,28 @@ export const site = {
           dims: "390 × 844",
           caption: "Stepcraft, in-game",
           captionRight: "iOS / Android",
-          // Replace with real screenshot: /public/images/stepcraft/screen-01.png (390×844 or 2x)
-          image: null as string | null,
+          image: "/images/stepcraft-screenshot.png",
           imageAlt: "Stepcraft gameplay screen",
-          placeholder: "[ Stepcraft screenshot ]",
-          progressLabel: "Steps / XP",
-          progress: 0.62,
+          placeholder: "Stepcraft screenshot",
         },
         specs: [
           { label: "Type", value: "Mobile game", hideOnMobile: true },
           { label: "Genre", value: "Fitness RPG" },
           { label: "Platforms", value: "iOS, Android" },
           { label: "Built with", value: "React Native", hideOnMobile: true },
-          { label: "Status", value: "[ Alpha ]" },
+          { label: "Status", value: "Early Access" },
         ],
         links: [
-          { label: "Get Stepcraft", labelShort: "Get Stepcraft", href: "#" },
-          { label: "Join the Discord", labelShort: "Discord", href: "#" },
+          {
+            label: "Get Stepcraft",
+            labelShort: "Get Stepcraft",
+            href: "https://www.stepcraft.app/",
+          },
+          {
+            label: "Join the Discord",
+            labelShort: "Discord",
+            href: "https://discord.gg/weFq3NZBHn",
+          },
         ],
       },
     ],
@@ -104,14 +123,15 @@ export const site = {
 
   studio: {
     index: "[ 002 ] Studio",
-    statement: "Three engineers. Three owners. No clients. Only the products we believe in.",
+    statement: "An indie app development studio, building apps we love to use.",
     intro:
-      "We run the whole stack ourselves, from backend to pixels to the community around each launch. Small team, short loops, full ownership.",
-    introShort: "We run the whole stack ourselves, from backend to pixels to the community around each launch.",
+      "We are three software engineers turned game developers. Together we do everything involved in building apps and games. Every day we are turning our experience building software and passion for games into apps we love to use.",
+    introShort:
+      "We are three software, turning our experience building software and passion for games into apps we love to use.",
     team: [
       {
         no: "01",
-        name: "tumma1337",
+        name: "tumma",
         role: "Backend engineer",
         roleShort: "Backend",
         image: null as string | null,
@@ -140,31 +160,67 @@ export const site = {
   protocol: {
     index: "[ 003 ] Protocol",
     items: [
-      { no: "/01", title: "Own the code", text: "Everything we ship is ours: product, design, stack and roadmap." },
-      { no: "/02", title: "Ship, then listen", text: "Early builds go to players first. The community shapes what comes next." },
-      { no: "/03", title: "Play is a feature", text: "Games, progress and reward loops make useful things stick." },
+      {
+        no: "/01",
+        title: "Make it fun",
+        text: "We try to find everyday things and make them fun.",
+      },
+      {
+        no: "/02",
+        title: "Make it challenging",
+        text: "We try to challenge ourselves and our users through the products we build.",
+      },
+      {
+        no: "/03",
+        title: "Make it sparkle",
+        text: "We try to make progress and accomplishments feel special.",
+      },
     ],
   },
 
   contact: {
     index: "[ 004 ] Transmit",
     title: "Open a channel.",
-    links: [
-      { label: "Discord", href: "#", mobile: true },
-      { label: "Instagram", href: "#", mobile: true },
-      { label: "LinkedIn", href: "#", mobile: false },
-      { label: "GitHub", href: "#", mobile: true },
+    pageLinks: [
+      { label: "Vacancies", href: "/vacancies", mobile: true },
+      { label: "Work with us", href: "/work-with-us", mobile: true },
     ],
+    links: [
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/company/arcane-encode",
+        mobile: true,
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/Stepcraft-app",
+        mobile: true,
+      },
+    ],
+  },
+
+  vacanciesPage: {
+    eyebrow: "[ ∅ ] Careers",
+    title: "Vacancies",
+    body: "We currently don't have any open vacancies. If you're interested in working at Arcane Encode, we'd still love to hear from you. Send us an email with who you are and what you are looking for, and we'll get back to you as soon as possible.",
+    ctaLabel: "Email us",
+  },
+
+  workWithUsPage: {
+    eyebrow: "[ ∅ ] Collaborate",
+    title: "Work with us",
+    body: "We're always looking for influencers, brands, and other companies to collaborate with. If you have an idea or want to explore a partnership, get in touch.",
+    ctaLabel: "Email us",
   },
 
   footer: {
     legal: [
-      "© 2026 Arcane Encode B.V.",
+      `© ${year} Arcane Encode B.V.`,
       "KVK 42230971",
       "The Netherlands",
       "Privacy",
     ],
-    legalShort: ["© 2026", "KVK 42230971", "NL"],
+    legalShort: [`© ${year}`, "KVK 42230971", "NL"],
     privacyHref: "/privacy",
   },
 } as const;

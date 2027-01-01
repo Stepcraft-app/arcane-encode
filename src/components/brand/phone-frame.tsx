@@ -6,8 +6,6 @@ type PhoneFrameProps = {
   size: "lg" | "sm";
   title: string;
   placeholder: string;
-  progress?: number;
-  progressLabel?: string;
   image?: string | null;
   imageAlt?: string;
   className?: string;
@@ -17,8 +15,6 @@ export function PhoneFrame({
   size,
   title,
   placeholder,
-  progress = 0,
-  progressLabel,
   image,
   imageAlt,
   className,
@@ -28,13 +24,15 @@ export function PhoneFrame({
   return (
     <div
       className={cn(
-        "box-border flex flex-col justify-between border border-line-strong bg-surface",
-        size === "lg" ? "h-[520px] w-[250px] p-4" : "h-[360px] w-[180px] p-3",
+        "box-border flex flex-col border border-line-strong bg-surface overflow-hidden",
+        size === "lg" ? "h-[520px] w-[250px]" : "h-[360px] w-[180px]",
+        !hasImage && "justify-between",
+        !hasImage && (size === "lg" ? "p-4" : "p-3"),
         className,
       )}
     >
       {hasImage ? (
-        <div className="relative min-h-0 flex-1 overflow-hidden">
+        <div className="relative h-full w-full">
           <Image
             src={image!}
             alt={imageAlt ?? ""}
@@ -58,17 +56,6 @@ export function PhoneFrame({
           </Label>
         </>
       )}
-      <div className={cn("flex flex-col", size === "lg" && "gap-2")}>
-        <div className="h-1 w-full bg-line" aria-hidden>
-          <div
-            className="h-1 bg-accent"
-            style={{ width: `${Math.round(progress * 100)}%` }}
-          />
-        </div>
-        {size === "lg" && progressLabel ? (
-          <Label tone="muted">{progressLabel}</Label>
-        ) : null}
-      </div>
     </div>
   );
 }
