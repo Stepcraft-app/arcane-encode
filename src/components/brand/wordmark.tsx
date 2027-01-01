@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cn } from "@/lib/cn";
 
 type WordmarkProps = {
@@ -7,11 +8,11 @@ type WordmarkProps = {
 };
 
 export function Wordmark({
-  href = "#top",
+  href = "/",
   className,
 }: WordmarkProps) {
   return (
-    <a
+    <Link
       href={href}
       aria-label="Arcane Encode, home"
       className={cn(
@@ -30,6 +31,6 @@ export function Wordmark({
         className="h-[26px] w-auto max-lg:h-[22px] brightness-0 invert"
       />
       <span className="text-[20px] max-lg:text-[18px]">arcane encode</span>
-    </a>
+    </Link>
   );
 }

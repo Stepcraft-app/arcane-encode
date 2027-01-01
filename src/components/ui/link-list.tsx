@@ -21,7 +21,8 @@ export function LinkList({ items, className }: LinkListProps) {
           <a
             href={item.href}
             className={cn(
-              "type-label flex justify-between border-t border-line py-3.5 text-ink lg:py-3",
+              "type-label flex border-t border-line py-3.5 text-ink lg:py-3",
+              item.external && "justify-between",
               "hover:[&>span:first-child]:underline",
               index === items.length - 1 && "border-b",
             )}
@@ -35,9 +36,11 @@ export function LinkList({ items, className }: LinkListProps) {
                 <span className="sr-only"> (opens in new tab)</span>
               ) : null}
             </span>
-            <span aria-hidden className="text-ink-muted">
-              ↗
-            </span>
+            {item.external ? (
+              <span aria-hidden className="text-ink-muted">
+                ↗
+              </span>
+            ) : null}
           </a>
         </li>
       ))}

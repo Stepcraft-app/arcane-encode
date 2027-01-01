@@ -3,6 +3,12 @@ import { site } from "@/content/site";
 
 export function Contact() {
   const { contact, email } = site;
+  const linkItems = [...contact.pageLinks, ...contact.links].map((link) => ({
+    label: link.label,
+    href: link.href,
+    external: link.href.startsWith("http"),
+    hideOnMobile: !link.mobile,
+  }));
 
   return (
     <Grid>
@@ -21,14 +27,7 @@ export function Contact() {
         </a>
       </div>
       <div className="mt-6 lg:col-span-3 lg:col-start-10 lg:mt-0">
-        <LinkList
-          items={contact.links.map((link) => ({
-            label: link.label,
-            href: link.href,
-            external: link.href.startsWith("http"),
-            hideOnMobile: !link.mobile,
-          }))}
-        />
+        <LinkList items={linkItems} />
       </div>
     </Grid>
   );

@@ -34,8 +34,6 @@ export function ProductFeature({ product }: ProductFeatureProps) {
               size="lg"
               title={product.name}
               placeholder={figure.placeholder}
-              progress={figure.progress}
-              progressLabel={figure.progressLabel}
               image={figure.image}
               imageAlt={figure.imageAlt}
             />
@@ -71,7 +69,6 @@ export function ProductFeature({ product }: ProductFeatureProps) {
             size="sm"
             title={product.name}
             placeholder="[ Screenshot ]"
-            progress={figure.progress}
             image={figure.image}
             imageAlt={figure.imageAlt}
           />
